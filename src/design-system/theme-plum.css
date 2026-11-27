@@ -1,0 +1,87 @@
+/*
+ * "Plum" theme.
+ * Active when <html data-theme="plum">. Only colours change; layout stays.
+ *
+ * Palette: plum #988aa4 · sage #d1d8b7 · olive #a8b378
+ *          fawn #c49d7f · cinnamon #c17f4f · brindle #71675b
+ *          background #fbf7ec (from the palette sheet)
+ * Accents (titles, numbers, labels) use brindle, the palette's darkest
+ * colour (5.4:1 on the background).
+ */
+:root[data-theme="plum"] {
+  /* design system */
+  --ds-paper: #fbf7ec;
+  --ds-sheet: #fffdf7;
+  --ds-coral: #71675b;
+  --ds-peach: #c49d7f;
+  --ds-sky: #d1d8b7;
+
+  /* home */
+  --ivory: #fbf7ec;
+  --paper: #988aa4;
+  --butter: #c49d7f;
+  --folder: #c49d7f;
+  --sage: #d1d8b7;
+  --blue: #d1d8b7;
+  --lavender: #a8b378;
+  --coral: #71675b;
+  --folder-dark: #c17f4f; /* front of the home-page folder */
+
+  /* nouma case study */
+  --nouma-cream: #fbf7ec;
+  --nouma-paper: #fffdf7;
+  --nouma-coral: #71675b;
+}
+
+/* projects page */
+[data-theme="plum"] .work-page {
+  --work-paper: #fbf7ec;
+  --work-sheet: #fffdf7;
+  --work-coral: #71675b;
+  --work-peach: #d1d8b7;
+}
+
+/* Cinnamon folder front: dark text stays readable on it. */
+[data-theme="plum"] .greeting,
+[data-theme="plum"] .folder-action {
+  color: var(--charcoal);
+}
+
+[data-theme="plum"] .folder-action {
+  border-color: rgba(36, 35, 33, 0.35);
+}
+
+[data-theme="plum"] .folder-action:hover {
+  background: var(--charcoal);
+  color: #c17f4f;
+}
+
+[data-theme="plum"] .folder-index {
+  color: rgba(36, 35, 33, 0.7);
+}
+
+/* Fourth project card in cinnamon */
+[data-theme="plum"] .project-card:nth-child(4) {
+  --card-color: #c17f4f;
+}
+
+/* Neutral surfaces */
+[data-theme="plum"] .limits-box {
+  background: color-mix(in srgb, #d1d8b7 45%, #fbf7ec);
+}
+
+[data-theme="plum"] .nouma-visual > div,
+[data-theme="plum"] .persona-card__portrait,
+[data-theme="plum"] .about-photo > div,
+[data-theme="plum"] .about-gallery > div {
+  background: color-mix(in srgb, #c49d7f 28%, #fbf7ec);
+}
+
+[data-theme="plum"] .about-photo__tape {
+  background: color-mix(in srgb, #988aa4 70%, transparent);
+}
+
+[data-theme="plum"] .ds-todo,
+[data-theme="plum"] .nouma-todo {
+  background: color-mix(in srgb, #c49d7f 45%, #fbf7ec);
+}

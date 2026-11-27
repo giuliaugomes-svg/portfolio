@@ -1,0 +1,1071 @@
+
+:root {
+  --nouma-cream: #f7f3eb;
+  --nouma-paper: #fbf8f2;
+  --nouma-ink: #232220;
+  --nouma-muted: #69645c;
+  --nouma-line: rgba(35, 34, 32, 0.26);
+  --nouma-soft-line: rgba(35, 34, 32, 0.12);
+  --nouma-coral: #c94f32;
+}
+
+.nouma-page {
+  min-height: 100svh;
+  background: var(--nouma-cream);
+  color: var(--nouma-ink);
+  font-family: var(--ds-font-sans);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.nouma-page *,
+.nouma-page *::before,
+.nouma-page *::after {
+  box-sizing: border-box;
+}
+
+.nouma-site-header {
+  display: grid;
+  width: min(calc(100% - 64px), 1120px);
+  min-height: 66px;
+  align-items: center;
+  margin: 0 auto;
+  border-bottom: 1px solid var(--nouma-line);
+  grid-template-columns: 1fr auto;
+}
+
+.nouma-site-header > a {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+}
+
+.nouma-site-header strong {
+  font-family: var(--ds-font-sans);
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.nouma-site-header span,
+.nouma-site-header nav {
+  font-family: var(--ds-font-sans);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.nouma-site-header span {
+  color: var(--nouma-muted);
+}
+
+.nouma-site-header nav {
+  display: flex;
+  gap: 28px;
+}
+
+.nouma-site-header nav a {
+  position: relative;
+}
+
+.nouma-site-header nav a::after {
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  left: 0;
+  height: 1px;
+  background: var(--nouma-coral);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 220ms ease;
+}
+
+.nouma-site-header nav a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.nouma-document {
+  width: min(calc(100% - 64px), 1120px);
+  margin: 0 auto;
+}
+
+.nouma-hero {
+  display: grid;
+  padding: 72px 0 58px;
+  border-bottom: 1px solid var(--nouma-line);
+  grid-template-columns: minmax(280px, 0.68fr) minmax(460px, 1.32fr);
+  grid-template-rows: auto auto auto 1fr auto;
+  column-gap: clamp(50px, 7vw, 90px);
+}
+
+.nouma-label {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  padding: 4px 7px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: var(--nouma-coral);
+  font-family: var(--ds-font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.nouma-hero > .nouma-label {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.nouma-hero h1 {
+  align-self: end;
+  margin-top: 42px;
+  font-family: var(--ds-font-sans);
+  font-size: clamp(58px, 6.5vw, 82px);
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: -0.065em;
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.nouma-hero__subtitle {
+  max-width: 440px;
+  margin-top: 26px;
+  font-size: 17px;
+  line-height: 1.35;
+  grid-column: 1;
+  grid-row: 3;
+}
+
+.nouma-credits {
+  display: grid;
+  align-self: end;
+  margin-top: 42px;
+  border-top: 1px solid var(--nouma-line);
+  grid-template-columns: 1fr 1fr;
+  grid-column: 1;
+  grid-row: 4;
+}
+
+.nouma-credits > div {
+  padding: 12px 10px 12px 0;
+  border-bottom: 1px solid var(--nouma-soft-line);
+}
+
+.nouma-credits > div:nth-child(odd) {
+  border-right: 1px solid var(--nouma-soft-line);
+}
+
+.nouma-credits > div:nth-child(even) {
+  padding-left: 14px;
+}
+
+.nouma-credits dt,
+.nouma-visual figcaption,
+.nouma-toc,
+.nouma-mobile-toc,
+.nouma-chapter header > span {
+  font-family: var(--ds-font-sans);
+}
+
+.nouma-credits dt {
+  color: var(--nouma-muted);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.nouma-credits dd {
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.phone-pair {
+  display: grid;
+  min-width: 0;
+  align-items: end;
+  gap: 16px;
+  grid-template-columns: 1fr 1fr;
+  grid-column: 2;
+  grid-row: 1 / 5;
+}
+
+.nouma-visual {
+  position: relative;
+  margin: 30px 0 0;
+  counter-increment: nouma-frame;
+}
+
+.nouma-visual > div {
+  position: relative;
+  display: grid;
+  min-height: 390px;
+  place-content: center;
+  padding: 30px;
+  border: 1px solid var(--nouma-line);
+  border-radius: 16px;
+  background: #dedcd7;
+  color: #54514c;
+  text-align: center;
+}
+
+.nouma-visual > div::before {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  content: "frame " counter(nouma-frame, decimal-leading-zero);
+  font-family: var(--ds-font-sans);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.nouma-content {
+  counter-reset: nouma-frame 2;
+}
+
+.nouma-visual--phone {
+  margin: 0;
+  padding: 0;
+  counter-increment: nouma-frame;
+}
+
+.nouma-visual--phone > div {
+  min-height: 460px;
+  border-radius: 24px;
+}
+
+.nouma-visual span {
+  font-family: var(--ds-font-sans);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.nouma-visual strong {
+  max-width: 290px;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.nouma-visual figcaption {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0;
+  padding: 0 2px;
+  color: var(--nouma-muted);
+  font-size: 11px;
+}
+
+.phone-pair .nouma-visual figcaption {
+  padding-inline: 0;
+}
+
+.metric-strip {
+  display: grid;
+  margin-top: 58px;
+  border-top: 1px solid var(--nouma-line);
+  border-bottom: 1px solid var(--nouma-line);
+  grid-template-columns: repeat(4, 1fr);
+  grid-column: 1 / -1;
+  grid-row: 5;
+}
+
+.metric-strip > div {
+  display: flex;
+  min-height: 105px;
+  padding: 16px 18px 16px 0;
+  border-right: 1px solid var(--nouma-soft-line);
+  flex-direction: column-reverse;
+}
+
+.metric-strip > div + div {
+  padding-left: 18px;
+}
+
+.metric-strip > div:last-child {
+  border-right: 0;
+}
+
+.metric-strip dt {
+  font-family: var(--ds-font-sans);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.metric-strip dd {
+  margin-bottom: auto;
+  color: var(--nouma-coral);
+  font-family: var(--ds-font-sans);
+  font-size: clamp(32px, 3.5vw, 45px);
+  line-height: 0.85;
+}
+
+.tldr {
+  display: grid;
+  padding: 38px 0;
+  border-bottom: 1px solid var(--nouma-line);
+  grid-template-columns: 140px 1fr;
+  gap: 55px;
+}
+
+.tldr > .nouma-label {
+  align-self: start;
+}
+
+.tldr p {
+  max-width: 750px;
+  padding-left: 25px;
+  border-left: 3px solid var(--nouma-coral);
+  font-family: var(--ds-font-sans);
+  font-size: clamp(20px, 2.5vw, 28px);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.nouma-layout {
+  display: grid;
+  padding: 62px 0 76px;
+  grid-template-columns: 140px minmax(0, 720px);
+  justify-content: space-between;
+  gap: 68px;
+}
+
+.nouma-toc {
+  position: sticky;
+  top: 30px;
+  height: fit-content;
+}
+
+.nouma-toc > span {
+  display: block;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--nouma-line);
+  color: var(--nouma-muted);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.nouma-toc li {
+  border-bottom: 1px solid var(--nouma-soft-line);
+}
+
+.nouma-toc a {
+  display: grid;
+  padding: 8px 0;
+  color: var(--nouma-muted);
+  font-size: 11px;
+  grid-template-columns: 27px 1fr;
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.nouma-toc a.is-active {
+  color: var(--nouma-coral);
+  font-weight: 500;
+  transform: translateX(6px);
+}
+
+.nouma-mobile-toc {
+  display: none;
+}
+
+.nouma-content {
+  width: 100%;
+  max-width: 720px;
+}
+
+.nouma-chapter {
+  scroll-margin-top: 30px;
+  padding: 0 0 58px;
+}
+
+.nouma-chapter + .nouma-chapter {
+  padding-top: 58px;
+  border-top: 1px solid var(--nouma-line);
+}
+
+.nouma-chapter header {
+  display: grid;
+  grid-template-columns: 115px 1fr;
+  gap: 22px;
+}
+
+.nouma-chapter header > span {
+  padding-top: 8px;
+  color: var(--nouma-coral);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.nouma-chapter h2 {
+  font-family: var(--ds-font-sans);
+  font-size: clamp(31px, 4vw, 42px);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.nouma-chapter > p {
+  max-width: 580px;
+  margin: 20px 0 0 137px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.nouma-chapter:nth-child(even) > .nouma-visual {
+  width: 100%;
+  margin-left: 0;
+}
+
+.quote-card,
+.persona-card,
+.principles-list,
+.version-timeline,
+.limits-box {
+  width: calc(100% - 137px);
+  margin: 30px 0 0 137px;
+}
+
+.quote-card {
+  padding: 25px 0 25px 25px;
+  border-left: 3px solid var(--nouma-coral);
+}
+
+.quote-card blockquote {
+  font-family: var(--ds-font-sans);
+  font-size: 29px;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.08;
+}
+
+.quote-card figcaption {
+  margin-top: 19px;
+  color: var(--nouma-muted);
+  font-family: var(--ds-font-sans);
+  font-size: 11px;
+}
+
+.persona-card {
+  display: grid;
+  padding: 20px 0;
+  border-top: 1px solid var(--nouma-line);
+  border-bottom: 1px solid var(--nouma-line);
+  grid-template-columns: 120px 1fr;
+  gap: 25px;
+}
+
+.persona-card__portrait {
+  display: grid;
+  min-height: 145px;
+  place-content: center;
+  border-radius: 16px;
+  background: #dfddd8;
+  color: var(--nouma-coral);
+  font-family: var(--ds-font-sans);
+  font-size: 43px;
+}
+
+.persona-card h3 {
+  margin-top: 12px;
+  font-family: var(--ds-font-sans);
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.persona-card p {
+  margin-top: 7px;
+  font-size: 12px;
+}
+
+.keyword-list {
+  display: flex;
+  margin-top: 14px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.keyword-list li {
+  padding: 4px 9px;
+  border: 1px solid var(--nouma-line);
+  border-radius: 999px;
+  font-family: var(--ds-font-sans);
+  font-size: 11px;
+}
+
+.principles-list {
+  border-top: 1px solid var(--nouma-line);
+}
+
+.principles-list li {
+  display: grid;
+  min-height: 58px;
+  align-items: center;
+  border-bottom: 1px solid var(--nouma-line);
+  grid-template-columns: 48px 1fr;
+}
+
+.principles-list span {
+  color: var(--nouma-coral);
+  font-family: var(--ds-font-sans);
+  font-size: 11px;
+}
+
+.version-timeline {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.version-timeline article {
+  display: flex;
+  min-height: 125px;
+  padding: 15px;
+  border: 1px solid var(--nouma-line);
+  border-radius: 12px;
+  flex-direction: column;
+}
+
+.version-timeline span {
+  color: var(--nouma-coral);
+  font-family: var(--ds-font-sans);
+  font-size: 11px;
+}
+
+.version-timeline strong {
+  margin-top: 18px;
+  font-size: 12px;
+}
+
+.version-timeline time {
+  margin-top: auto;
+  color: var(--nouma-muted);
+  font-family: var(--ds-font-sans);
+  font-size: 11px;
+  text-align: right;
+}
+
+.limits-box {
+  padding: 20px;
+  border-left: 3px solid var(--nouma-coral);
+  border-radius: 0 14px 14px 0;
+  background: #eee8dd;
+}
+
+.limits-box span {
+  color: var(--nouma-coral);
+  font-family: var(--ds-font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.limits-box p {
+  margin-top: 12px;
+}
+
+.nouma-footer {
+  display: grid;
+  align-items: start;
+  padding: 42px 0 30px;
+  border-top: 1px solid var(--nouma-line);
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+}
+
+.nouma-footer span {
+  color: var(--nouma-muted);
+  font-family: var(--ds-font-sans);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.nouma-footer p {
+  margin-top: 7px;
+}
+
+.nouma-footer > a:not(.nouma-back) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--nouma-ink);
+  color: var(--nouma-coral);
+  font-family: var(--ds-font-sans);
+  font-size: 27px;
+  font-weight: 600;
+}
+
+.nouma-footer svg {
+  width: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.nouma-footer__contact {
+  padding: 20px 0;
+  border-top: 1px solid var(--nouma-line);
+  border-bottom: 1px solid var(--nouma-line);
+}
+
+.nouma-footer__contact a {
+  display: block;
+  margin-top: 9px;
+  font-family: var(--ds-font-sans);
+  font-size: 27px;
+  font-weight: 600;
+}
+
+.nouma-back {
+  align-self: end;
+  justify-self: end;
+  font-family: var(--ds-font-sans);
+  font-size: 11px;
+}
+
+.nouma-page :focus-visible {
+  outline: 2px solid var(--nouma-coral);
+  outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .nouma-hero {
+    grid-template-columns: 0.85fr 1.15fr;
+    column-gap: 35px;
+  }
+
+  .nouma-visual--phone {
+    padding: 10px;
+  }
+
+  .nouma-visual--phone > div {
+    min-height: 450px;
+  }
+
+  .nouma-layout {
+    grid-template-columns: 130px minmax(0, 1fr);
+    gap: 45px;
+  }
+}
+
+@media (max-width: 720px) {
+  .nouma-site-header,
+  .nouma-document {
+    width: calc(100% - 28px);
+  }
+
+  .nouma-site-header {
+    min-height: 68px;
+  }
+
+  .nouma-site-header > a span,
+  .nouma-site-header nav a:not(:last-child) {
+    display: none;
+  }
+
+  .nouma-hero {
+    display: block;
+    padding: 45px 0 38px;
+  }
+
+  .nouma-hero h1 {
+    margin-top: 35px;
+    font-size: clamp(58px, 19vw, 76px);
+  }
+
+  .nouma-hero__subtitle {
+    margin-top: 30px;
+  }
+
+  .nouma-credits {
+    margin-top: 40px;
+  }
+
+  .phone-pair {
+    margin-top: 52px;
+  }
+
+  .nouma-visual--phone {
+    padding: 0;
+  }
+
+  .nouma-visual--phone > div {
+    min-height: 310px;
+    padding: 10px;
+    border-radius: 18px;
+  }
+
+  .metric-strip {
+    margin-top: 42px;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .metric-strip > div {
+    min-height: 105px;
+  }
+
+  .tldr {
+    padding: 40px 0;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .tldr p {
+    font-size: 25px;
+  }
+
+  .nouma-mobile-toc {
+    position: sticky;
+    z-index: 20;
+    top: 0;
+    display: grid;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--nouma-line);
+    background: var(--nouma-cream);
+    grid-template-columns: 75px 1fr;
+  }
+
+  .nouma-mobile-toc label {
+    align-self: center;
+    font-size: 11px;
+    text-transform: uppercase;
+  }
+
+  .nouma-mobile-toc select {
+    width: 100%;
+    padding: 8px 28px 8px 9px;
+    border: 1px solid var(--nouma-line);
+    border-radius: 10px;
+    background: var(--nouma-paper);
+    color: var(--nouma-ink);
+    font: inherit;
+    font-size: 11px;
+  }
+
+  .nouma-layout {
+    display: block;
+    padding: 70px 0 45px;
+  }
+
+  .nouma-toc {
+    display: none;
+  }
+
+  .nouma-chapter {
+    scroll-margin-top: 65px;
+    padding-bottom: 58px;
+  }
+
+  .nouma-chapter + .nouma-chapter {
+    padding-top: 55px;
+  }
+
+  .nouma-chapter header {
+    display: block;
+  }
+
+  .nouma-chapter h2 {
+    margin-top: 13px;
+    font-size: 36px;
+  }
+
+  .nouma-chapter > p,
+  .quote-card,
+  .persona-card,
+  .principles-list,
+  .version-timeline,
+  .limits-box {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .nouma-chapter:nth-child(even) > .nouma-visual {
+    width: 100%;
+  }
+
+  .nouma-visual > div {
+    min-height: 235px;
+  }
+
+  .persona-card {
+    grid-template-columns: 1fr;
+  }
+
+  .persona-card__portrait {
+    min-height: 110px;
+  }
+
+  .version-timeline {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .nouma-footer {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .nouma-back {
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nouma-page *,
+  .nouma-page *::before,
+  .nouma-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Real case-study content (added after the Figma Make export)
+   ------------------------------------------------------------------ */
+
+/* Readability: the Make export used 7–9px labels, too small to read. */
+.nouma-label,
+.metric-strip dt,
+.nouma-chapter header > span,
+.quote-card figcaption,
+.principles-list span,
+.version-timeline span,
+.limits-box span,
+.nouma-credits dt,
+.nouma-visual figcaption,
+.nouma-toc,
+.nouma-mobile-toc label,
+.nouma-mobile-toc select {
+  font-size: 11px;
+}
+
+.metric-strip dt {
+  line-height: 1.45;
+  text-transform: none;
+}
+
+/* Chapter titles are full sentences now, so they need a calmer size. */
+.nouma-chapter h2 {
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.05;
+}
+
+.nouma-chapter > p {
+  font-size: 15px;
+}
+
+.nouma-chapter > p strong,
+.principles-list strong,
+.persona-card strong {
+  font-weight: 600;
+}
+
+/* Blocks that sit in the text column */
+.nouma-inset,
+.need-cards,
+.persona-grid,
+.tradeoff-box,
+.pending-box,
+.nouma-subhead {
+  width: calc(100% - 137px);
+  margin: 30px 0 0 137px;
+}
+
+.nouma-inset .metric-strip {
+  margin-top: 0;
+}
+
+.nouma-inset .metric-strip dd {
+  font-size: clamp(28px, 3vw, 38px);
+}
+
+.nouma-subhead {
+  font-family: var(--ds-font-sans);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.nouma-subhead + .principles-list {
+  margin-top: 14px;
+}
+
+.principles-list li {
+  padding: 14px 0;
+}
+
+.principles-list p {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* Research needs: three quote cards */
+.need-cards {
+  display: grid;
+  gap: 18px;
+}
+
+.need-cards .quote-card {
+  width: 100%;
+  margin: 0;
+  padding: 16px 0 16px 22px;
+}
+
+.need-cards .quote-card blockquote {
+  margin-top: 10px;
+  font-size: 22px;
+}
+
+.need-cards__label {
+  color: var(--nouma-coral);
+  font-family: var(--ds-font-sans);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+/* Personas */
+.persona-grid {
+  display: grid;
+}
+
+.persona-grid .persona-card {
+  width: 100%;
+  margin: 0;
+  grid-template-columns: 84px 1fr;
+}
+
+.persona-grid .persona-card + .persona-card {
+  border-top: 0;
+}
+
+.persona-grid .persona-card__portrait {
+  min-height: 84px;
+  font-size: 32px;
+}
+
+.persona-grid .persona-card h3 {
+  font-size: 21px;
+}
+
+.persona-grid .persona-card p {
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* Iterations: four cards with tested / learned / changed */
+.version-timeline article {
+  min-height: 0;
+  gap: 10px;
+}
+
+.version-timeline strong {
+  margin-top: 4px;
+  font-family: var(--ds-font-sans);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.version-timeline dl {
+  display: grid;
+  gap: 4px;
+}
+
+.version-timeline dt {
+  margin-top: 8px;
+  color: var(--nouma-muted);
+  font-family: var(--ds-font-sans);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.version-timeline dd {
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* Key trade-off and pending results */
+.tradeoff-box {
+  padding: 24px;
+  border: 1px solid var(--nouma-coral);
+  border-radius: 14px;
+  background: var(--nouma-paper);
+}
+
+.tradeoff-box p {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.pending-box {
+  padding: 20px;
+  border: 1px dashed var(--nouma-line);
+  border-radius: 14px;
+}
+
+.pending-box span {
+  color: var(--nouma-muted);
+  font-family: var(--ds-font-sans);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.pending-box p {
+  margin-top: 10px;
+}
+
+/* Text Giulia still needs to fill in */
+.nouma-todo {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: #f6dccb;
+  color: var(--nouma-ink);
+  font-style: normal;
+}
+
+@media (max-width: 1000px) {
+  .version-timeline {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .nouma-inset,
+  .need-cards,
+  .persona-grid,
+  .tradeoff-box,
+  .pending-box,
+  .nouma-subhead {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .nouma-chapter h2 {
+    font-size: 27px;
+  }
+
+  .version-timeline {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Four version cards are too narrow side by side in a 580px column. */
+.version-timeline {
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 720px) {
+  .version-timeline {
+    grid-template-columns: 1fr;
+  }
+}

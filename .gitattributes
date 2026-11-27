@@ -1,0 +1,6 @@
+# Binary files are stored as normal git files (no LFS), so GitHub Pages builds them directly.
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.zip binary
+*.pdf binary

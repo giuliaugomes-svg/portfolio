@@ -1,0 +1,612 @@
+/*
+ * Envelope hero.
+ * GSAP animates three progress values on .hero-stage (0 → 1):
+ *   --unlock  --flap  --cards
+ * Everything below derives positions from them, so the look stays in CSS.
+ */
+
+/* ---------- scroll track and sticky stage ---------- */
+
+.hero-track {
+  --sticky-top: var(--ds-toolbar-space);
+  position: relative;
+  height: 230svh; /* the scroll distance that opens the envelope */
+}
+
+.hero-track .hero {
+  position: sticky;
+  top: var(--sticky-top);
+  display: flex;
+  height: calc(100svh - var(--sticky-top));
+  min-height: 0;
+  flex-direction: column;
+  justify-content: center; /* the envelope sits in the middle of the screen */
+}
+
+/* Reduced motion: no scrubbing, the hero is a normal section. */
+.hero-track.is-static {
+  height: auto;
+}
+
+.hero-track.is-static .hero {
+  position: relative;
+  top: 0;
+  height: auto;
+  min-height: calc(100svh - var(--sticky-top));
+}
+
+.hero-stage {
+  --unlock: 0;
+  --flap: 0;
+  --cards: 0;
+  transform: scale(var(--stage-scale, 1));
+  transform-origin: 50% 50%;
+}
+
+.hero-stage .folder-scene {
+  margin-top: 0;
+}
+
+/* The name, kept small and discreet in the folder tab */
+.hero-stage .folder-tab {
+  width: auto;
+  min-width: 220px;
+  margin: 0;
+  color: rgba(36, 35, 33, 0.7);
+  white-space: nowrap;
+}
+
+/* ---------- envelope geometry ---------- */
+
+.hero-stage .folder-scene {
+  --back-h: 390px;
+  --front-h: 275px;
+  --tuck: 180px; /* how far the cards sit inside when closed */
+  perspective: 1600px;
+  perspective-origin: 50% 30%;
+}
+
+/* Cards: rest angle + mouse parallax + tucked/fanned position */
+.hero-stage .folder-card {
+  --px: 0px;
+  --py: 0px;
+  --rot: 0deg;
+  --ox: 0px;
+  --oy: 0px;
+  --orot: 0deg;
+  --tuck-extra: 0px;
+  --ix: 0px; /* sideways nudge that keeps a card inside the envelope while closed */
+  transform: translate(
+      calc(var(--mouse-x) * var(--px) + (1 - var(--cards)) * var(--ix) + var(--cards) * var(--ox)),
+      calc(
+        var(--mouse-y) * var(--py) + (1 - var(--cards)) * (var(--tuck) + var(--tuck-extra)) +
+          var(--cards) * var(--oy)
+      )
+    )
+    rotate(calc(var(--rot) * (0.3 + var(--cards) * 0.7) + var(--cards) * var(--orot)));
+  transition: filter 500ms ease;
+}
+
+.hero-stage .folder-card--hello {
+  --px: -8px;
+  --py: -5px;
+  --rot: -6deg;
+  --ox: -34px;
+  --oy: -62px;
+  --orot: -2.5deg;
+}
+
+.hero-stage .folder-card--portrait {
+  --px: 9px;
+  --py: 7px;
+  --rot: 2.5deg;
+  --ox: -10px;
+  --oy: -86px;
+  --orot: -1.5deg;
+  --tuck-extra: 12px;
+}
+
+.hero-stage .folder-card--role {
+  --px: -6px;
+  --py: 8px;
+  --rot: 5deg;
+  --ox: 16px;
+  --oy: -76px;
+  --orot: 1.5deg;
+}
+
+.hero-stage .folder-card--thought {
+  --px: 10px;
+  --py: -5px;
+  --rot: -2.5deg;
+  --ox: 34px;
+  --oy: -62px;
+  --orot: 2deg;
+}
+
+/* The front pocket dips slightly while the flap moves, like paper giving. */
+.hero-stage .folder-front {
+  transform: translateY(calc(var(--flap) * (1 - var(--flap)) * 6px));
+}
+
+/* Shadow the flap casts on the pocket while it lifts */
+.hero-stage .folder-front::after {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 70%;
+  background: linear-gradient(rgba(36, 35, 33, 0.22), transparent);
+  content: "";
+  opacity: calc(var(--flap) * (1 - var(--flap)) * 2.4);
+  pointer-events: none;
+}
+
+/* ---------- flap ---------- */
+
+.envelope-flap {
+  position: absolute;
+  z-index: 12;
+  top: calc(100% - 17px - var(--back-h));
+  right: 0;
+  left: 0;
+  height: calc(var(--back-h) + 17px - var(--front-h) + 56px);
+  filter: drop-shadow(0 calc(10px - var(--flap) * 16px) 14px rgba(42, 42, 35, 0.2));
+  pointer-events: none;
+  transform: rotateX(calc(var(--flap) * 180deg));
+  transform-origin: 50% 0;
+}
+
+.envelope-flap__face {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px 20px 0 0;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 36px), 50% 100%, 0 calc(100% - 36px));
+}
+
+/* Outside: same coral and dot texture as the pocket */
+.envelope-flap__face--outer {
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.09) 0.8px, transparent 0.8px), var(--folder-dark);
+  background-size: 4px 4px;
+  filter: brightness(calc(1 - var(--flap) * 0.22));
+}
+
+/* Inside lining, seen once the flap is open */
+.envelope-flap__face--inner {
+  visibility: hidden;
+  opacity: 0;
+  background:
+    repeating-linear-gradient(135deg, rgba(36, 35, 33, 0.05) 0 1px, transparent 1px 9px),
+    var(--folder);
+  filter: brightness(calc(0.86 + var(--flap) * 0.14));
+}
+
+.envelope-flap__stitch {
+  position: absolute;
+  inset: 15px 15px 15px;
+  width: calc(100% - 30px);
+  height: calc(100% - 15px);
+  overflow: visible;
+  fill: none;
+  stroke: rgba(240, 237, 216, 0.3);
+  stroke-dasharray: 6 5;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.envelope-flap__stitch polyline {
+  vector-effect: non-scaling-stroke;
+}
+
+/* Small disc on the flap that the string winds around */
+.envelope-disc {
+  position: absolute;
+  right: 86px;
+  bottom: 54px;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--envelope-disc, var(--paper));
+  box-shadow:
+    0 2px 4px rgba(36, 35, 33, 0.25),
+    inset 0 -2px 0 rgba(36, 35, 33, 0.08);
+  transform: rotate(calc(var(--unlock) * -220deg));
+}
+
+.envelope-disc i {
+  width: 8px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(36, 35, 33, 0.3);
+}
+
+/* ---------- string ---------- */
+
+.envelope-string {
+  position: absolute;
+  z-index: 13;
+  top: calc(100% - var(--front-h) - 40px);
+  overflow: visible;
+  fill: none;
+  pointer-events: none;
+}
+
+.envelope-string path {
+  stroke: var(--envelope-string, var(--paper));
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(var(--unlock) * -1);
+  stroke-linecap: round;
+  stroke-width: 1.6;
+  filter: drop-shadow(0 1px 1px rgba(36, 35, 33, 0.3));
+  opacity: calc(1 - var(--unlock) * 0.4);
+}
+
+.envelope-string--wide {
+  right: 26px;
+  width: 144px;
+  height: 240px;
+}
+
+.envelope-string--narrow {
+  display: none;
+  right: 14px;
+  width: 100px;
+  height: 220px;
+}
+
+/* ---------- button ---------- */
+
+.hero-stage .arrow--down {
+  transform: rotate(calc(90deg - var(--unlock) * 180deg));
+  transition: none;
+}
+
+.hero-stage .annotation--folder {
+  opacity: calc(1 - var(--unlock) * 1.6);
+}
+
+/* ---------- about (section below the envelope) ---------- */
+
+/* The label is an h2 now; give it the small-caps label look of .about-intro > span. */
+.about-intro > h2 {
+  padding-top: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 720px) {
+  .hero-track {
+    height: 210svh;
+  }
+
+  .hero-track .hero {
+    min-height: 0;
+  }
+
+  .hero-stage .folder-scene {
+    --back-h: 375px;
+    --front-h: 265px;
+    --tuck: 200px;
+  }
+
+  .hero-stage .folder-tab {
+    min-width: 0;
+  }
+
+  .hero-stage .folder-card--hello {
+    --ix: 30px;
+    --ox: -12px;
+    --oy: -54px;
+  }
+
+  .hero-stage .folder-card--portrait {
+    --ox: -4px;
+    --oy: -72px;
+  }
+
+  .hero-stage .folder-card--role {
+    --ix: -34px;
+    --ox: 10px;
+    --oy: -62px;
+  }
+
+  .hero-stage .folder-card--thought {
+    --ix: -26px;
+    --ox: 12px;
+    --oy: -50px;
+  }
+
+  .envelope-disc {
+    right: 54px;
+    bottom: 56px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .envelope-string--wide {
+    display: none;
+  }
+
+  .envelope-string--narrow {
+    display: block;
+  }
+}
+
+/* Touch screens have no hover parallax; keep cards still. */
+@media (hover: none) {
+  .hero-stage .folder-card {
+    --px: 0px;
+    --py: 0px;
+  }
+}
+
+/* Layers that move every frame get their own compositing layer. */
+.hero-track:not(.is-static) .envelope-flap,
+.hero-track:not(.is-static) .hero-stage .folder-card {
+  will-change: transform;
+}
+
+/* ---------- greeting: bonjour / hello / olá ---------- */
+
+.greeting {
+  --g-size: clamp(64px, 8vw, 112px);
+  --g-cycle: 9s;
+  color: var(--greeting-ink, var(--paper));
+}
+
+/* One line tall window that the words roll through */
+.greeting__roll {
+  height: calc(var(--g-size) * 1.2);
+  padding-inline: 0.12em; /* room for the italic overhang */
+  overflow: hidden;
+}
+
+.greeting__track {
+  display: flex;
+  flex-direction: column;
+  animation: greeting-roll var(--g-cycle) infinite;
+}
+
+/* Prefixed with .greeting to win over the older ".folder-label span" label rule */
+.greeting .greeting__word {
+  display: flex;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  height: calc(var(--g-size) * 1.2);
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Each language in its own voice, sized to look equal */
+.greeting .greeting__word--fr {
+  font-family: var(--ds-font-serif);
+  font-size: calc(var(--g-size) * 1.12);
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+.greeting .greeting__word--en {
+  font-family: var(--ds-font-sans);
+  font-size: var(--g-size);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+.greeting .greeting__word--pt {
+  font-family: var(--ds-font-hand);
+  font-size: calc(var(--g-size) * 1.22);
+}
+
+/* Four rows (the first repeats at the end), so each step is 25% of the track */
+@keyframes greeting-roll {
+  0%,
+  26% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+  }
+  33.33%,
+  59.33% {
+    transform: translateY(-25%);
+    animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+  }
+  66.67%,
+  92.67% {
+    transform: translateY(-50%);
+    animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+  }
+  100% {
+    transform: translateY(-75%);
+  }
+}
+
+/* Screen-reader text by default; becomes the visible label with reduced motion */
+.greeting__static {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.greeting .greeting__static .greeting__word {
+  display: inline;
+}
+
+.greeting__static i {
+  font-family: var(--ds-font-sans);
+  font-size: var(--g-size);
+  font-style: normal;
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .greeting__roll {
+    display: none;
+  }
+
+  .greeting__static {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .greeting {
+    --g-size: clamp(34px, 4vw, 52px);
+  }
+}
+
+@media (max-width: 720px) {
+  .greeting {
+    --g-size: 56px;
+  }
+
+  .greeting .greeting__word {
+    justify-content: flex-start;
+  }
+
+  .greeting__roll {
+    padding-inline: 0 0.12em;
+  }
+}
+
+/* ---------- button: arrow only ---------- */
+
+.hero-stage .folder-action .arrow {
+  width: 34px;
+  margin: 0;
+  stroke-width: 1.4;
+}
+
+/* ---------- four cards, one size, close to square ---------- */
+
+.hero-stage .folder-scene {
+  --tuck: 150px; /* squarer cards are shorter, so they sink less to hide */
+}
+
+.hero-stage .folder-card--hello,
+.hero-stage .folder-card--portrait,
+.hero-stage .folder-card--role,
+.hero-stage .folder-card--thought {
+  width: 27%;
+  height: 290px;
+}
+
+.hero-stage .folder-card--hello {
+  top: 130px;
+  left: 1%;
+}
+
+.hero-stage .folder-card--portrait {
+  top: 108px;
+  left: 24.5%;
+}
+
+.hero-stage .folder-card--role {
+  top: 122px;
+  left: 48%;
+}
+
+.hero-stage .folder-card--thought {
+  top: 112px;
+  right: 1%;
+}
+
+@media (max-width: 720px) {
+  .hero-stage .folder-scene {
+    --tuck: 160px;
+  }
+
+  .hero-stage .folder-card--hello,
+  .hero-stage .folder-card--portrait,
+  .hero-stage .folder-card--role,
+  .hero-stage .folder-card--thought {
+    width: 44%;
+    height: 220px;
+  }
+
+  .hero-stage .folder-card--hello {
+    top: 158px;
+    left: -4%;
+  }
+
+  .hero-stage .folder-card--portrait {
+    top: 138px;
+    left: 20%;
+  }
+
+  .hero-stage .folder-card--role {
+    top: 150px;
+    right: auto;
+    left: 42%;
+  }
+
+  .hero-stage .folder-card--thought {
+    top: 144px;
+    right: -6%;
+  }
+}
+
+/* ---------- hover: the card rises out of the pocket ----------
+   Uses the separate translate/rotate properties, so it adds to the
+   scroll-driven transform without fighting it. Only once the envelope is open. */
+
+@media (hover: hover) {
+  .hero-stage .folder-card {
+    translate: 0 0;
+    rotate: 0deg;
+    transition:
+      translate 450ms cubic-bezier(0.22, 1, 0.36, 1),
+      rotate 450ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 450ms ease,
+      filter 450ms ease;
+  }
+
+  .hero-track.is-open .hero-stage .folder-card:hover {
+    z-index: 6;
+    box-shadow: 0 30px 60px rgba(40, 38, 31, 0.24);
+    translate: 0 -96px;
+    /* undo most of the card's tilt so it reads straight */
+    rotate: calc((var(--rot) * (0.3 + var(--cards) * 0.7) + var(--cards) * var(--orot)) * -0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage .folder-card {
+    transition: none;
+  }
+}
+
+/* Mobile: the narrower cards need smaller text, and the experience card
+   sits in front of the map so its text stays readable once fanned out. */
+@media (max-width: 720px) {
+  .hero-stage .folder-card--opportunity h2 {
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 1.05;
+  }
+
+  .hero-stage .folder-card--role h2 {
+    font-size: 17px;
+    line-height: 1.05;
+  }
+
+  .hero-stage .folder-card--role {
+    z-index: 3;
+  }
+
+  /* too little room for the subline under the title on phones */
+  .hero-stage .folder-card--role p {
+    display: none;
+  }
+}

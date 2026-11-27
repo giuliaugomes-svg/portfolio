@@ -1,0 +1,103 @@
+/* Reserves the toolbar's height so page content starts below it. */
+.ds-toolbar-space {
+  height: var(--ds-toolbar-space);
+}
+
+.ds-toolbar {
+  position: fixed;
+  z-index: 100;
+  top: 18px;
+  left: 50%;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-pill);
+  /* No bar at the top of the page: the items sit straight on the background. */
+  background: transparent;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.ds-toolbar__item {
+  padding: 8px 16px;
+  border-radius: var(--ds-radius-pill);
+  color: var(--ds-muted);
+  font-family: var(--ds-font-display);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.ds-toolbar__item:hover {
+  color: var(--ds-ink);
+}
+
+.ds-toolbar__item[aria-current="page"] {
+  background: var(--ds-ink);
+  color: var(--ds-sheet);
+}
+
+.ds-toolbar__item:focus-visible {
+  outline: 2px solid var(--ds-coral);
+  outline-offset: 2px;
+}
+
+@media (max-width: 420px) {
+  .ds-toolbar__item {
+    padding: 8px 13px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-toolbar__item {
+    transition: none;
+  }
+}
+
+/* After scrolling, a soft page-coloured backing keeps the items readable over cards. */
+.ds-toolbar.is-scrolled {
+  border-color: var(--ds-line);
+  background: color-mix(in srgb, var(--ds-paper) 92%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 18px rgba(36, 35, 33, 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-toolbar {
+    transition: none;
+  }
+}
+
+/* Slides up out of view while scrolling down; comes back on scroll up.
+   Keyboard focus always brings it back. */
+.ds-toolbar {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.35s ease,
+    opacity 0.35s ease;
+}
+
+.ds-toolbar.is-hidden:not(:focus-within) {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 24px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-toolbar,
+  .ds-toolbar.is-hidden {
+    transition: none;
+  }
+}

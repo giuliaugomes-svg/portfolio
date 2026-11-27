@@ -1,0 +1,14 @@
+{
+  "description": "An art-directed portfolio showcasing Giulia Urban’s brand and product design work through playful editorial visuals, interactive collage, and thoughtful storytelling.",
+  "robots": {
+    "index": true
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  },
+  "title": "Giulia Urban — Product Designer",
+  "icons": {
+    "icon": "favicon.png"
+  }
+}

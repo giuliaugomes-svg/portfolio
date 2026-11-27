@@ -1,0 +1,90 @@
+/*
+ * "Terre" theme — earthy palette.
+ * Active when <html data-theme="terre">. Only colours change; layout stays.
+ *
+ * Palette: sweet cream #fbf1e5 · dusk #ccd7d9 · springtime #ced8b2
+ *          clay #dd9057 · peach #fedbb1  (olive left out on purpose)
+ * Accents (titles, numbers, labels) are black ink, #242321.
+ */
+:root[data-theme="terre"] {
+  /* design system */
+  --ds-paper: #fbf1e5;
+  --ds-sheet: #fffaf4;
+  --ds-coral: #242321;
+  --ds-peach: #fedbb1;
+  --ds-sky: #ccd7d9;
+
+  /* home */
+  --ivory: #fbf1e5;
+  --paper: #ced8b2;
+  --butter: #fedbb1;
+  --folder: #fedbb1;
+  --sage: #ccd7d9;
+  --blue: #ccd7d9;
+  --lavender: #ced8b2;
+  --coral: #242321;
+  --folder-dark: #dd9057; /* front of the home-page folder */
+
+  /* nouma case study */
+  --nouma-cream: #fbf1e5;
+  --nouma-paper: #fffaf4;
+  --nouma-coral: #242321;
+}
+
+/* projects page */
+[data-theme="terre"] .work-page {
+  --work-paper: #fbf1e5;
+  --work-sheet: #fffaf4;
+  --work-coral: #242321;
+  --work-peach: #fedbb1;
+}
+
+/* Clay folder front: dark text stays readable on it. */
+[data-theme="terre"] .greeting,
+[data-theme="terre"] .folder-action {
+  color: var(--charcoal);
+}
+
+[data-theme="terre"] .folder-action {
+  border-color: rgba(36, 35, 33, 0.3);
+}
+
+[data-theme="terre"] .folder-action:hover {
+  background: var(--charcoal);
+  color: #dd9057;
+}
+
+[data-theme="terre"] .folder-index {
+  color: rgba(36, 35, 33, 0.65);
+}
+
+/* Fourth project card in clay, the palette's strongest surface colour. */
+[data-theme="terre"] .project-card:nth-child(4) {
+  --card-color: #dd9057;
+}
+
+/* Neutral surfaces */
+[data-theme="terre"] .limits-box {
+  background: color-mix(in srgb, #fedbb1 45%, #fbf1e5);
+}
+
+[data-theme="terre"] .about-photo > div,
+[data-theme="terre"] .about-gallery > div {
+  background: #ecdfcc;
+}
+
+[data-theme="terre"] .ds-todo,
+[data-theme="terre"] .nouma-todo {
+  background: #fedbb1;
+}
+
+[data-theme="terre"] .nouma-visual > div,
+[data-theme="terre"] .persona-card__portrait {
+  background: #ecdfcc;
+}
+
+/* Envelope string and disc in cream on the clay front */
+:root[data-theme="terre"] {
+  --envelope-string: #fbf1e5;
+  --envelope-disc: #fbf1e5;
+}

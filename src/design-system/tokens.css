@@ -1,0 +1,88 @@
+/*
+ * Design system tokens — shared by every page.
+ * Change a colour or font here and it changes everywhere.
+ */
+:root {
+  /* Colours */
+  --ds-paper: #efe7da;      /* page background */
+  --ds-sheet: #f8f3e9;      /* raised surfaces: cards, toolbar */
+  --ds-ink: #242321;        /* text, active states */
+  --ds-muted: #6b665e;      /* secondary text */
+  --ds-line: rgba(36, 35, 33, 0.18);
+  --ds-coral: #ec704e;      /* accent */
+  --ds-peach: #f7ceaa;
+  --ds-sky: #bcd0dd;
+  --ds-available: #4f9a6f;  /* "available" status dot */
+
+  /* Type */
+  /* Families live in typography.css; these aliases keep older rules working */
+  --ds-font-display: var(--ds-font-sans);
+  --ds-font-body: var(--ds-font-sans);
+  --ds-font-mono: var(--ds-font-sans);
+
+  /* Shape and spacing */
+  --ds-radius-pill: 999px;
+  --ds-radius-card: 14px;
+  --ds-toolbar-space: 84px; /* room reserved above every page for the toolbar */
+}
+
+/* Placeholder text still to be written (see Todo.tsx) */
+.ds-todo {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: #f6dccb;
+  color: var(--ds-ink);
+  font-style: normal;
+}
+
+/*
+ * Page background, set outside any CSS layer and marked important so a host
+ * page (for example a preview frame that injects body { background: white })
+ * cannot override it. The strip above the content, behind the toolbar,
+ * shows this colour, so it must always match the page.
+ */
+:root {
+  --ds-page: var(--ds-paper);
+}
+
+/* Pages whose own background differs from the default */
+html[data-page="nouma"] {
+  --ds-page: var(--nouma-cream, var(--ds-paper));
+}
+
+html,
+html body {
+  background-color: var(--ds-page) !important;
+}
+
+/*
+ * Home page: one continuous grid behind every section, held still while the
+ * content scrolls over it. The sections themselves become transparent so the
+ * grid shows through everywhere, not only behind the hero.
+ */
+:root {
+  --ds-grid-line: rgba(36, 35, 33, 0.045);
+  --ds-grid-size: 110px;
+}
+
+html[data-page="home"] body {
+  background-image:
+    linear-gradient(var(--ds-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ds-grid-line) 1px, transparent 1px);
+  background-attachment: fixed;
+  background-size: var(--ds-grid-size) var(--ds-grid-size);
+}
+
+html[data-page="home"] .hero,
+html[data-page="home"] .projects,
+html[data-page="home"] .about-intro,
+html[data-page="home"] .about-teaser {
+  background-color: transparent;
+  background-image: none;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --ds-grid-size: 70px;
+  }
+}

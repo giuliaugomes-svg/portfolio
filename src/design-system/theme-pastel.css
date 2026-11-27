@@ -1,0 +1,84 @@
+/*
+ * Pastel theme — alternative palette.
+ * Active when <html data-theme="pastel">. Only colours change; layout stays.
+ *
+ * Palette:  sand #f2e0c8 · blush #f9dbd2 · periwinkle #d7e2fd · stone #eae8e2
+ *           background #f5f5f5
+ * Accents (titles, numbers, labels, links) are black ink, #242321.
+ */
+:root[data-theme="pastel"] {
+  /* design system */
+  --ds-paper: #f5f5f5;
+  --ds-sheet: #fbfbfa;
+  --ds-coral: #242321;
+  --ds-peach: #f2e0c8;
+  --ds-sky: #d7e2fd;
+
+  /* home */
+  --ivory: #f5f5f5;
+  --paper: #eae8e2;
+  --butter: #f2e0c8;
+  --folder: #f2e0c8;
+  --sage: #d7e2fd;
+  --blue: #d7e2fd;
+  --lavender: #f9dbd2;
+  --coral: #242321;
+  --folder-dark: #bee1e5; /* front of the home-page folder */
+
+  /* nouma case study */
+  --nouma-cream: #f5f5f5;
+  --nouma-paper: #fbfbfa;
+  --nouma-coral: #242321;
+}
+
+/* projects page */
+[data-theme="pastel"] .work-page {
+  --work-paper: #f5f5f5;
+  --work-sheet: #fbfbfa;
+  --work-coral: #242321;
+  --work-peach: #f2e0c8;
+}
+
+/* The folder front is now pale aqua, so its text turns dark. */
+[data-theme="pastel"] .greeting,
+[data-theme="pastel"] .folder-action {
+  color: var(--charcoal);
+}
+
+[data-theme="pastel"] .folder-action {
+  border-color: rgba(36, 35, 33, 0.3);
+}
+
+[data-theme="pastel"] .folder-action:hover {
+  background: var(--charcoal);
+  color: #bee1e5;
+}
+
+/* Fourth project card: blush instead of the dark accent. */
+[data-theme="pastel"] .project-card:nth-child(4) {
+  --card-color: #f9dbd2;
+}
+
+/* Neutral surfaces that were warm beige */
+[data-theme="pastel"] .limits-box {
+  background: #eae8e2;
+}
+
+[data-theme="pastel"] .about-photo > div,
+[data-theme="pastel"] .about-gallery > div {
+  background: #e4e2dc;
+}
+
+[data-theme="pastel"] .ds-todo,
+[data-theme="pastel"] .nouma-todo {
+  background: #f9dbd2;
+}
+
+[data-theme="pastel"] .folder-index {
+  color: rgba(36, 35, 33, 0.65);
+}
+/* Envelope string and disc: dark enough to read on the pale aqua front */
+:root[data-theme="pastel"] {
+  --envelope-string: rgba(36, 35, 33, 0.6);
+  --envelope-disc: #fbfbfa;
+}
